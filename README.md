@@ -16,12 +16,12 @@ Thay vì dùng các script cắt ghép thô rời rạc, toàn bộ repo tổ ch
 ## 🏗️ Kiến Trúc Pipeline 6 Tầng (End-to-End Flow)
 
 ```mermaid
-flowchart LR
-    A["Stage 1: Audio & Stem Sync<br/>demucs + FFT Sync"] --> B["Stage 2: Shot Curation & 60fps<br/>PySceneDetect + Practical-RIFE"]
-    B --> C["Stage 3: NV / 2.5D / 3D VFX<br/>DepthFlow + TalkingHead3 + WickedEngine + reanimate"]
-    C --> D["Stage 4: Kinetic Lyric Engines<br/>vocaloid-style-mv-pipeline + JIZURA"]
-    D --> E["Stage 5: AE 2026 Master Rig<br/>aftereffects-mcp-imt + Peak-At-Cut Flow"]
-    E --> F["Stage 6: QA & +0.00ms Gate<br/>aerender MFR + audit_and_sbs.py"]
+flowchart TD
+    A["Stage 1: Audio & Stem Sync (demucs + FFT Sync)"] --> B["Stage 2: Shot Curation & 60fps (PySceneDetect + Practical-RIFE)"]
+    B --> C["Stage 3: NV / 2.5D / 3D VFX (DepthFlow + TalkingHead3 + WickedEngine + reanimate)"]
+    C --> D["Stage 4: Kinetic Lyric Engines (vocaloid-style-mv-pipeline + JIZURA)"]
+    D --> E["Stage 5: AE 2026 Master Rig (aftereffects-mcp-imt + Peak-At-Cut Flow)"]
+    E --> F["Stage 6: QA & +0.00ms Gate (aerender MFR + audit_and_sbs.py)"]
 ```
 
 ---
