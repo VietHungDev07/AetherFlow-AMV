@@ -1,0 +1,30 @@
+[submodule "tools/aftereffects-mcp-imt"]
+	path = tools/aftereffects-mcp-imt
+	url = https://github.com/Immersive-Media-Technologies/aftereffects-mcp-imt.git
+[submodule "tools/vocaloid-style-mv-pipeline"]
+	path = tools/vocaloid-style-mv-pipeline
+	url = https://github.com/VietHungDev07/vocaloid-style-mv-pipeline.git
+[submodule "tools/JIZURA"]
+	path = tools/JIZURA
+	url = https://github.com/VietHungDev07/JIZURA.git
+[submodule "tools/DepthFlow"]
+	path = tools/DepthFlow
+	url = https://github.com/VietHungDev07/DepthFlow.git
+[submodule "tools/talking-head-anime-3-demo"]
+	path = tools/talking-head-anime-3-demo
+	url = https://github.com/VietHungDev07/talking-head-anime-3-demo.git
+[submodule "tools/reanimate"]
+	path = tools/reanimate
+	url = https://github.com/VietHungDev07/reanimate.git
+[submodule "tools/WickedEngine"]
+	path = tools/WickedEngine
+	url = https://github.com/VietHungDev07/WickedEngine.git
+[submodule "tools/Practical-RIFE"]
+	path = tools/Practical-RIFE
+	url = https://github.com/hzwer/Practical-RIFE.git
+[submodule "tools/PySceneDetect"]
+	path = tools/PySceneDetect
+	url = https://github.com/Breakthrough/PySceneDetect.git
+[submodule "tools/demucs"]
+	path = tools/demucs
+	url = https://github.com/facebookresearch/demucs.git

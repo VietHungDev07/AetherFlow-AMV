@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "aftereffects": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\DevLock\\Sources\\AetherFlow-AMV\\tools\\aftereffects-mcp-imt\\dist\\index.js"
+      ],
+      "env": {
+        "AE_MCP_EXE": "C:\\Program Files\\Adobe\\Adobe After Effects 2026\\Support Files\\AfterFX.exe",
+        "AE_MCP_ENABLE_EVAL": "1",
+        "MCP_TIMEOUT": "120000"
+      }
+    }
+  }
+}
