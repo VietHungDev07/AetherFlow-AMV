@@ -7,7 +7,7 @@
 
 ## 🎯 Mục Đích & Tầm Nhìn
 
-**AetherFlow-AMV** là một studio mã nguồn mở trọn gói gồm **20 công cụ chuyên dụng (`tools/`)**, **thư viện ExtendScript (`ae-scripts/`)**, **script kiểm định hậu kỳ (`scripts/`)** và **bộ 3 AI Skill thực chiến (`skills/`)** — cho phép **AI Agent (Antigravity, Claude Code, Cursor)** hoặc editor dựng hoàn chỉnh **AMV (Anime Music Video)** và **NV (Novel Video / Kinetic Illustration MV)** chuẩn **1080p/4K 60fps 16-bit** từ nhạc gốc + raw anime/tranh tĩnh đến file project **Adobe After Effects 2026 (`.aep`)** chỉnh sửa tự do, chuyển động mượt không khựng và khóa sync âm thanh **`+0.00 ms`**.
+**AetherFlow-AMV** là một studio mã nguồn mở trọn gói gồm **20 công cụ chuyên dụng (`tools/`)**, **thư viện ExtendScript (`ae-scripts/`)**, **script phân tích & kiểm định hậu kỳ (`scripts/`)** và **bộ 4 AI Skill thực chiến (`skills/`)** — cho phép **AI Agent (Antigravity, Claude Code, Cursor)** hoặc editor dựng hoàn chỉnh **AMV (Anime Music Video)** và **NV (Novel Video / Kinetic Illustration MV)** chuẩn **1080p/4K 60fps 16-bit** từ nhạc gốc + raw anime/tranh tĩnh đến file project **Adobe After Effects 2026 (`.aep`)** chỉnh sửa tự do, chuyển động mượt không khựng và khóa sync âm thanh **`+0.00 ms`**.
 
 ---
 
@@ -32,13 +32,15 @@ AetherFlow-AMV/
 ├── .gitmodules                            # Khai báo toàn bộ 20 submodule công cụ
 ├── config/
 │   └── mcp_config.example.json            # Mẫu cấu hình MCP nối After Effects 2026 cho AI Agent
-├── skills/                                # 🧠 Bộ AI Skills thực chiến đúc kết từ dự án thật
+├── skills/                                # 🧠 Bộ 4 AI Skills thực chiến đúc kết từ dự án thật
+│   ├── reverse-amv-style/SKILL.md         # Reverse-engineering video mẫu từng frame (nhịp cắt, camera flow, flash, letterbox, lyric)
 │   ├── amv-motion-director/SKILL.md       # Đạo diễn sáng tạo AMV/NV, nhịp điệu, typography & 5 cổng QA
 │   ├── ae-peak-flow-pipeline/SKILL.md     # Kỹ thuật AE 2026 16-bit, Peak-At-Cut Flow, Track Matte & 5 bẫy ExtendScript
 │   └── ae-mcp-windows-setup/SKILL.md      # Cài đặt & xử lý sự cố AE 2026 MCP trên Windows
 ├── ae-scripts/
 │   └── aetherflow_helpers.jsx             # Thư viện ExtendScript ES3 (Peak-At-Cut, Clean TimeRemap, WhipPan, Audit)
 ├── scripts/
+│   ├── reverse_amv_analyzer.py            # Phân tích pháp y video mẫu: lệch audio, điểm cắt, flash, letterbox, Optical Flow & strip ±2f
 │   ├── scan_shots.py                      # Quét điểm cắt chính xác từng frame + xuất contact sheet chọn cảnh sạch
 │   └── audit_and_sbs.py                   # Kiểm định ffprobe, triệt tiêu AAC priming về +0.00ms, dựng SBS 60fps & sheet 0.25s
 └── tools/                                 # 🛠️ Trọn bộ 20 công cụ nguồn mở (git submodules)
@@ -110,13 +112,14 @@ AetherFlow-AMV/
 
 ---
 
-## 🧠 Bộ AI Skills Thực Chiến Trong `skills/`
+## 🧠 Bộ 4 AI Skills Thực Chiến Trong `skills/`
 
-Toàn bộ kinh nghiệm thực tế, công thức toán học và lỗi đã xử lý trong quá trình dựng project AMV 60fps trong AE 2026 được đóng gói thành 3 `SKILL.md` chuẩn:
+Toàn bộ kinh nghiệm thực tế, quy trình phân tích pháp y video mẫu, công thức toán học và lỗi đã xử lý trong quá trình dựng project AMV 60fps trong AE 2026 được đóng gói thành 4 `SKILL.md` chuẩn:
 
-1. **[`skills/amv-motion-director/SKILL.md`](skills/amv-motion-director/SKILL.md)** — Luật thẩm mỹ cốt lõi (nói KHÔNG với quả cầu 3D giả, tam giác neon thô, oval đen; thay bằng **Glass-Prism / Rose-Mirror Diagonal Split**, font editorial `SitkaDisplay` + `Bahnschrift-Bold` + `Arial-Black`), nhịp **"Mượt rồi giật đồng hướng"**, Bokeh Rack-Focus Crossfade ấm nhẹ cho cảnh hoài niệm, và 5 cổng QA bắt buộc (`ffprobe`, `+0.00 ms` sync, bù offset SBS, audit zero-error, soi `0.25s`/`0.10s`).
-2. **[`skills/ae-peak-flow-pipeline/SKILL.md`](skills/ae-peak-flow-pipeline/SKILL.md)** — Bảng `matchName` AE 26.0 đã kiểm chứng cho 17 effect GPU; kiến trúc **Shot-Locked `[CAM]` Layers + Peak-At-Cut Speed Graphs + 3-frame overscan `240°` Motion Blur** (đạt đỉnh `+247.8 %/s` xuyên điểm cắt, không khựng, không bóng ngược); công thức **Alpha Track Matte Zoom-Through Portal** (`PRE_SO_GOOD_Portal`); hiệu chuẩn **3-Tier HDR Deep Glow**; **OLED-Black Letterbox** trên lớp Beat Flash; và 5 bẫy ExtendScript thực tế + cách khử priming AAC `+21.3 ms` về **`+0.00 ms`**.
-3. **[`skills/ae-mcp-windows-setup/SKILL.md`](skills/ae-mcp-windows-setup/SKILL.md)** — Cài đặt & xử lý sự cố AE 2026 MCP trên Windows (`npm.cmd`, `Pref_SCRIPTING_FILE_NETWORK_SECURITY`, `mcp_config.json`, cold-start `Scripting.aex`, `aerender.exe -mfr ON 100`).
+1. **[`skills/reverse-amv-style/SKILL.md`](skills/reverse-amv-style/SKILL.md)** — *Skill Reverse AMV từng frame:* Quy trình 5 pha mổ xẻ bất kỳ video mẫu (`ref.mp4`) nào cùng `scripts/reverse_amv_analyzer.py`: chuẩn hóa độ lệch audio về nhạc gốc (`song.mp3`), trích xuất 7 tầng DNA phong cách (nhịp cắt, vector Optical Flow pan/zoom/roll qua từng điểm cắt, flash/double-tap strobe, chiều cao letterbox biến thiên, bảng màu/glow, bố cục kinetic typography/portal, và bộ lọc nâng cấp thẩm mỹ) rồi dựng lại chuẩn từng frame trên footage mới và kiểm chứng bằng SBS song song.
+2. **[`skills/amv-motion-director/SKILL.md`](skills/amv-motion-director/SKILL.md)** — *Đạo diễn sáng tạo & chuẩn chất lượng:* Luật thẩm mỹ cốt lõi (nói KHÔNG với quả cầu 3D giả, tam giác neon thô, oval đen; thay bằng **Glass-Prism / Rose-Mirror Diagonal Split**, font editorial `SitkaDisplay` + `Bahnschrift-Bold` + `Arial-Black`), nhịp **"Mượt rồi giật đồng hướng"**, Bokeh Rack-Focus Crossfade ấm nhẹ cho cảnh hoài niệm, và 5 cổng QA bắt buộc (`ffprobe`, `+0.00 ms` sync, bù offset SBS, audit zero-error, soi `0.25s`/`0.10s`).
+3. **[`skills/ae-peak-flow-pipeline/SKILL.md`](skills/ae-peak-flow-pipeline/SKILL.md)** — *Kỹ thuật After Effects 2026 MCP & Peak-At-Cut Flow:* Bảng `matchName` AE 26.0 đã kiểm chứng cho 17 effect GPU; kiến trúc **Shot-Locked `[CAM]` Layers + Peak-At-Cut Speed Graphs + 3-frame overscan `240°` Motion Blur** (đạt đỉnh `+247.8 %/s` xuyên điểm cắt, không khựng, không bóng ngược); công thức **Alpha Track Matte Zoom-Through Portal** (`PRE_SO_GOOD_Portal`); hiệu chuẩn **3-Tier HDR Deep Glow**; **OLED-Black Letterbox** trên lớp Beat Flash; và 5 bẫy ExtendScript thực tế + cách khử priming AAC `+21.3 ms` về **`+0.00 ms`**.
+4. **[`skills/ae-mcp-windows-setup/SKILL.md`](skills/ae-mcp-windows-setup/SKILL.md)** — *Cài đặt & xử lý sự cố AE 2026 MCP trên Windows:* (`npm.cmd`, `Pref_SCRIPTING_FILE_NETWORK_SECURITY`, `mcp_config.json`, cold-start `Scripting.aex`, `aerender.exe -mfr ON 100`).
 
 ---
 
@@ -136,9 +139,15 @@ npm.cmd run build
 Sau đó:
 1. Bật **Edit → Preferences → Scripting & Expressions → Allow Scripts to Write Files and Access Network** trong After Effects 2026.
 2. Copy [`config/mcp_config.example.json`](config/mcp_config.example.json) vào cấu hình MCP của AI Agent.
-3. Dùng script hỗ trợ khi làm dự án mới:
+3. Dùng bộ script hỗ trợ khi Reverse video mẫu hoặc làm dự án mới:
    ```powershell
+   # Reverse-engineer video mẫu ra blueprint JSON + sheet 0.25s + strip chuyển cảnh ±2 frames
+   python scripts/reverse_amv_analyzer.py --ref path\to\style_ref.mp4 --audio path\to\song.mp3 --out-dir .\reverse_analysis
+
+   # Quét cắt cảnh sạch & xuất contact sheet trước khi dựng
    python scripts/scan_shots.py --input path\to\raw_clip.mp4 --out-dir .\scans --fps 5
+
+   # Kiểm định master sau render AE, khóa audio +0.00ms & dựng SBS 60fps
    python scripts/audit_and_sbs.py --master render.mp4 --audio song.mp3 --ref style_ref.mp4 --out-dir .\audit
    ```
 
