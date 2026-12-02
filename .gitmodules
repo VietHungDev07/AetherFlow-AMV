@@ -28,3 +28,33 @@
 [submodule "tools/demucs"]
 	path = tools/demucs
 	url = https://github.com/facebookresearch/demucs.git
+[submodule "tools/whisperX"]
+	path = tools/whisperX
+	url = https://github.com/m-bain/whisperX.git
+[submodule "tools/beat_this"]
+	path = tools/beat_this
+	url = https://github.com/CPJKU/beat_this.git
+[submodule "tools/Depth-Anything-V2"]
+	path = tools/Depth-Anything-V2
+	url = https://github.com/DepthAnything/Depth-Anything-V2.git
+[submodule "tools/sam2"]
+	path = tools/sam2
+	url = https://github.com/facebookresearch/sam2.git
+[submodule "tools/anime-segmentation"]
+	path = tools/anime-segmentation
+	url = https://github.com/SkyTNT/anime-segmentation.git
+[submodule "tools/RobustVideoMatting"]
+	path = tools/RobustVideoMatting
+	url = https://github.com/PeterL1n/RobustVideoMatting.git
+[submodule "tools/LivePortrait"]
+	path = tools/LivePortrait
+	url = https://github.com/KwaiVGI/LivePortrait.git
+[submodule "tools/Real-ESRGAN"]
+	path = tools/Real-ESRGAN
+	url = https://github.com/xinntao/Real-ESRGAN.git
+[submodule "tools/PyonFX"]
+	path = tools/PyonFX
+	url = https://github.com/CoffeeStraw/PyonFX.git
+[submodule "tools/remotion-skills"]
+	path = tools/remotion-skills
+	url = https://github.com/remotion-dev/skills.git
