@@ -89,7 +89,7 @@ Never guess property indices in ExtendScript — these are live-verified on Adob
 
 ---
 
-## 4. The 5 Critical AE ExtendScript Production Traps (Never Hit These Again!)
+## 4. Critical AE 2026 ExtendScript Production Traps (Never Hit These Again!)
 
 1. **Trap 1 — Stray AE Default Time Remap Key (`17×` Warp-Speed Glitch):**
    - Enabling `layer.timeRemapEnabled = true` auto-inserts keys at `t = 0` and `t = source.duration`. If your clip spans across `source.duration`, that stray key stays inside `[inPoint, outPoint]` and fast-forwards through the entire source clip!
@@ -100,16 +100,21 @@ Never guess property indices in ExtendScript — these are live-verified on Adob
 3. **Trap 3 — `setTemporalEaseAtKey` & `setSpatialTangentsAtKey` Dimension Rules:**
    - `OneD`, `TwoD_SPATIAL`, and `ThreeD_SPATIAL` take a **1-element** `KeyframeEase` array `[ease]`. `TwoD` takes 2, `ThreeD` (`Scale`) takes 3!
    - Spatial `KeyframeEase(speed, inf)` on `Position` MUST use **unsigned (`Math.abs`) speed**!
-   - `ADBE Geometry2-0002` (`TwoD_SPATIAL`) requires `[0, 0]` tangents; layer `ADBE Position` (`ThreeD_SPATIAL`) requires `[0, 0, 0]` tangents! Always disable `setSpatialAutoBezierAtKey(idx, false)` on linear whip-pans.
-4. **Trap 4 — Parenting Time-Offset Drift:**
-   - Setting `child.parent = nullLayer` computes offsets at current `comp.time` (which may be mid-animation!).
-   - *Rule:* Set `nullLayer.Anchor Point = [0, 0]`, set `child.parent = nullLayer` **FIRST**, then assign `child.Position` in **explicit local coordinates** relative to the null's resting center!
-5. **Trap 5 — 3-Tier HDR Deep Glow Blowout + `eval.run` Return Value:**
-   - Stacking 3 `ADBE Glo2` passes at `Threshold 74–78% / Intensity 0.20–0.42` blows out bright anime faces. Use calibrated anti-clip settings:
-     - Tier 1: `Threshold 88%`, `Radius 16`, `Intensity 0.20`
-     - Tier 2: `Threshold 90%`, `Radius 64`, `Intensity 0.13`
-     - Tier 3: `Threshold 92%`, `Radius 190`, `Intensity 0.08`
-   - Inside `ae_do({ operation: "eval.run" })`, always write `return (function() { ... })();` (an bare IIFE without leading `return` returns `undefined`). Never call `app.beginUndoGroup()`/`endUndoGroup()`.
+   - `ADBE Geometry2-0002` (`TwoD_SPATIAL`) requires `[0, 0]` tangents; layer `ADBE Position` (`ThreeD_SPATIAL`) requires `[0, 0, 0]` tangents (even on 2D layers!). Use `AetherFlow.setSpatialKeySafe()`.
+4. **Trap 4 — Parenting Time-Offset Drift & Post-Rotation `-90°` Shear Bug:**
+   - Setting `child.parent = nullLayer` after rotating `nullLayer` causes AE to auto-set `child.Rotate Z = -90°` and shear non-uniformly scaled rigs!
+   - *Rule:* Always use `AetherFlow.parentBeforeRotate(child, parent, finalRotZ)` and assign `child.Position` in explicit local coordinates relative to the null's resting center.
+5. **Trap 5 — `par.addProperty()` Sibling Reference Invalidation:**
+   - Calling `par.addProperty("ADBE Glo2")` invalidates any JS variable pointing to earlier effects on the same layer (`Object is invalid`)!
+   - *Rule:* Call ALL `par.addProperty(...)` first (or use `AetherFlow.safeAddEffects(layer, [...])`), THEN read & configure via the returned array.
+6. **Trap 6 — AE 2026 Normalized `0..1` Effect Properties (`out of range` Crash):**
+   - `ADBE Polar Coordinates-0001`, `ADBE Find Edges-0002`, `ADBE Echo-0003`, `ADBE AudSpect-0013`, `ADBE Camera Lens Blur-0013/0018`, `ADBE Lightning 2-0017`, `ADBE Stroke-0005`, and `CC Star Burst-0006` all take **`0..1`** (NOT `0..100`!). Only `ADBE Linear Wipe-0001` takes `0..100`. Use `AetherFlow.setNormalizedProp()`.
+7. **Trap 7 — 3-Tier HDR Deep Glow Blowout + `eval.run` Return Value + `saveFrameToPng` Preview Res:**
+   - Calibrated anti-clip 3-Tier HDR Glow: Tier 1 (`Threshold 88%`, `Radius 16`, `Intensity 0.20`), Tier 2 (`90%`, `64`, `0.13`), Tier 3 (`92%`, `190`, `0.08`).
+   - Inside `ae_do({ operation: "eval.run" })`, always write `return (function() { ... })();` and NEVER call `app.beginUndoGroup()`/`endUndoGroup()`.
+   - `comp.saveFrameToPng()` saves at the AE Viewer's current resolution (e.g., `960×540` at Half preview) — never hardcode `== (1920, 1080)` in audit assertions!
+
+> For Extreme AE-only VFX (Dual-Pass `CC Cylinder`, CUDA Z-Depth 1080p Precomp rule, `CC Ball Action` dot-grid split, `CC Particle World` 6 guides + width-normalized Y, Hybrid Classic 3D + Cinema 4D), load [`skills/ae-extreme-vfx-arsenal/SKILL.md`](../ae-extreme-vfx-arsenal/SKILL.md).
 
 ---
 

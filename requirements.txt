@@ -1,0 +1,26 @@
+# AetherFlow-AMV v2.0 — Core Python Requirements
+# Install PyTorch CUDA first (Windows NVIDIA RTX):
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+
+# Core vision, audio, and numerical stack
+numpy>=1.26.0
+scipy>=1.11.0
+opencv-python>=4.9.0
+Pillow>=10.0.0
+librosa>=0.10.1
+
+# AI Roto (BiRefNet / rembg) & CUDA Z-Depth (Depth-Anything-V2)
+transformers>=4.45.0
+huggingface_hub>=0.24.0
+rembg>=2.0.60
+onnxruntime>=1.19.0
+# Optional GPU ONNX acceleration (uninstall onnxruntime first if installing GPU variant):
+# onnxruntime-gpu>=1.19.0
+
+# Optional SOTA neural backends (unlocked automatically by scripts when installed):
+# timm>=1.0.0                 # Required by HuggingFace PyTorch BiRefNet_lite CUDA backend
+# einops>=0.8.0               # Required by HuggingFace PyTorch BiRefNet_lite CUDA backend
+# kornia>=0.7.0               # Required by HuggingFace PyTorch BiRefNet_lite CUDA backend
+# transnetv2-pytorch>=1.0.0   # Neural Shot Boundary Detection in scan_shots.py & reverse_amv_analyzer.py
+# demucs>=4.0.1               # 4-stem Vocal/Drums/Bass/Other separation
+# scenedetect[opencv]>=0.6.4  # PySceneDetect CLI/Python API

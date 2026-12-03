@@ -31,6 +31,13 @@ Use this skill whenever directing or building an **AMV (Anime Music Video)** or 
      - *Impact Display / Track Matte Portal:* `Arial-Black` / `SegoeUIBlack` for heavy chorus drops (`WHEN IT / HURTS`) and live-footage **Alpha Track Matte** portals (`SO / GOOD` + zoom-through-letter).
    - **Never use oval black blobs behind text.** Use **wide linear feathered midnight veils** (`Mask Feather 160–260px`, `#040B1A`, `44–68%` opacity) + subtle soft drop shadows (`Softness 20–28px`, dark navy `#040B1E`).
    - **Never crowd tracking:** Start tracking-unfold animators at `-3` to `0` (NOT `-18`, which causes letters like `t i` to collide mid-animation).
+   - **No low-screen-time clutter text:** If a rapid cut lasts `<0.45s`, omit extra typography — let the sakuga and VFX breathe!
+6. **Hold-Time & Anti-Cringe Extreme VFX Laws (from v5.2 Production Reviews):**
+   - **Hold signature 3D/Roto/Cylinder VFX setpieces `1.00s–1.14s` (`60–68 frames`)** so viewers can savor the craft — never flash intricate VFX for `0.45s`!
+   - **NO cheesy `ADBE Lightning 2` on anime eyes/faces:** Use sleek anamorphic eye glints + rising crimson fire embers (`AetherFlow.addParticleWorldClean()`) or crisp Katana `Trim Paths` slashes (`AetherFlow.addKatanaSlash()`).
+   - **NO split-mirror `CC Kaleida` on high-contrast dark shots** and **NO unmotivated 3D camera wobble/logo spins** — use rock-steady `0°` weighted push-ins/dollies.
+   - **Gradual 3D Ring Reveal:** Never pop Dual-Pass `CC Cylinder` rings in at 100% on Frame 0 of a cut — pair with `TRANS_OUT + TRANS_IN` Whip-Zoom AND wrap rings on gradually via `ADBE Linear Wipe` + Radius bloom + Opacity fade!
+   - Load [`skills/ae-extreme-vfx-arsenal/SKILL.md`](../ae-extreme-vfx-arsenal/SKILL.md) and [`skills/ai-roto-depth-pipeline/SKILL.md`](../ai-roto-depth-pipeline/SKILL.md) whenever executing Extreme VFX builds!
 
 ---
 
@@ -38,20 +45,21 @@ Use this skill whenever directing or building an **AMV (Anime Music Video)** or 
 
 | Stage | Goal | Primary Tools in `AetherFlow-AMV` |
 | :--- | :--- | :--- |
-| **1. Audio, Beat & Word Grid** | Isolate vocals/drums/bass stems; auto-detect beats/downbeats & millisecond word-level lyric timestamps; measure reference audio offset | `tools/demucs`, `tools/beat_this`, `tools/whisperX`, `scripts/audit_and_sbs.py` |
-| **2. Single-Take Curation, 60fps & 4K** | Detect every cut to the frame (1-frame safety margin); interpolate 24fps→60/120fps anime optical flow; upscale compressed anime to crisp 4K lineart | `scripts/scan_shots.py`, `tools/PySceneDetect`, `tools/Practical-RIFE`, `tools/Real-ESRGAN` |
-| **3. Roto, Depth & 2.5D/2D/3D Assets** | Segment anime characters (for text-behind-character); generate 16-bit Z-depth maps; animate static CGs/portraits & render 3D shader/vector passes | `tools/sam2`, `tools/anime-segmentation`, `tools/RobustVideoMatting`, `tools/Depth-Anything-V2`, `tools/DepthFlow`, `tools/talking-head-anime-3-demo`, `tools/LivePortrait`, `tools/reanimate`, `tools/WickedEngine` |
-| **4. Master Assembly & Kinetic Typography** | Assemble `16-bit`, `60fps` timeline, Shot-Locked Peak-At-Cut Camera Flow Rig, Track Matte Portals, Lyric Animators, CC & 3-Tier HDR Deep Glow | `tools/aftereffects-mcp-imt`, `tools/JIZURA`, `tools/vocaloid-style-mv-pipeline`, `tools/PyonFX`, `tools/remotion-skills`, `ae-scripts/aetherflow_helpers.jsx` |
-| **5. Live Visual Audit Loop (Before Full Render!)** | Capture 10–16 strategic live frames (`ae_render_frame`), stitch contact sheet, visually verify highlight clipping, face detail, Track Matte fills, and cut-boundary motion blur | `ae_render_frame`, Pillow contact sheets |
-| **6. Full 60fps Render & Quantitative QA Gate** | Render `aerender.exe -mfr ON 100`, verify `ffprobe`, eliminate AAC priming lag to **`+0.00 ms`** (`corr >= 0.999`), build audio-aligned 60fps SBS video, inspect `0.25s` SBS + `0.10s` transition strips | `aerender.exe`, `scripts/audit_and_sbs.py` |
+| **1. Audio, Beat & Word Grid** | Isolate vocals/drums/bass stems; auto-detect beats, sub-bass drops, snares, musical sections (`quiet_bridge/drop/climax`) & millisecond word timestamps | `scripts/beat_blueprint.py`, `tools/demucs`, `tools/beat_this`, `tools/all-in-one`, `tools/whisperX`, `scripts/audit_and_sbs.py` |
+| **2. Single-Take Curation, Dead-Frame Clean, 60fps & 4K** | Detect every cut to the frame (flash-immune + letterbox detection `takes_*.json`); strip anime 2s/3s duplicate frames (`Ultimate-AMV` `deadframe_cli.py`) & Smart Cut lossless clips before 60fps RIFE/Pixel Motion; upscale compressed anime to crisp 4K lineart | `scripts/scan_shots.py`, `tools/Ultimate-AMV`, `tools/TransNetV2`, `tools/PySceneDetect`, `tools/Practical-RIFE`, `tools/Real-ESRGAN` |
+| **3. AI Roto, Temporal Depth & 2.5D/2D/3D** | Dark-scene-proof BiRefNet CUDA / MatAnyone 2 anime roto (`roto_qa.json`); temporal-stable 1080p Z-depth maps; 2.5D parallax & portrait animation | `scripts/ai_roto_depth.py`, `tools/BiRefNet`, `tools/MatAnyone2`, `tools/Video-Depth-Anything`, `tools/Depth-Anything-V2`, `tools/sam2`, `tools/DepthFlow`, `tools/talking-head-anime-3-demo`, `tools/LivePortrait` |
+| **4. Master Assembly & Extreme VFX** | Assemble `16-bit`, `60fps` timeline, Peak-At-Cut Flow Rig, Dual-Pass `CC Cylinder` + AI Roto, CUDA DOF, `ADBE Echo`, `CC Mr. Mercury`, Hybrid Classic 3D + C4D, Track Matte Portals & 3-Tier HDR Glow | `tools/aftereffects-mcp-imt`, `ae-scripts/aetherflow_helpers.jsx` (v2.0), `tools/JIZURA`, `tools/vocaloid-style-mv-pipeline`, `tools/PyonFX`, `tools/remotion-skills` |
+| **5. Live Visual Audit Loop (Before Full Render!)** | Capture 10–16 strategic live frames (`ae_render_frame`), stitch contact sheet, visually verify highlight clipping, face detail, Roto cutouts, Track Matte fills, and cut-boundary motion blur | `ae_render_frame`, Pillow contact sheets |
+| **6. Full 60fps Render & Quantitative QA Gate** | Render `aerender.exe -mfr ON 100`, verify `ffprobe`, eliminate AAC priming lag to **`+0.00 ms`**, run automated blackout/clipping/freeze defect scan (`audit_report.json`), build audio-aligned 60fps SBS + `0.25s` sheets | `aerender.exe`, `scripts/audit_and_sbs.py` |
 
 ---
 
 ## 3. Mandatory Quantitative & Visual QA Gates
 
-Never consider an AMV/NV render complete until ALL 5 checks pass:
+Never consider an AMV/NV render complete until ALL 6 checks pass:
 1. **`ffprobe` Stream Lock:** Exact target resolution (`1920×1080`), exact CFR `r_frame_rate = 60/1` (`avg_frame_rate = 60/1`), exact expected `nb_frames`.
-2. **Audio Sync Lock (`+0.00 ms`):** FFT cross-correlation against master audio file MUST be `|lag| <= 5 ms` (`corr >= 0.999`). Note: AE's built-in H.264/AAC export routinely adds `+21.3 ms` AAC priming delay — always run `scripts/audit_and_sbs.py` to lossless-video remux (`-c:v copy`) back to `+0.00 ms`.
-3. **Reference Audio Compensation for SBS:** Always measure `ref_video` vs `master_audio` lag first (e.g., `-50 ms` early start → pad ref with `tpad=start_duration=0.05:start_mode=clone`) before side-by-side stacking.
-4. **Zero Stray Time-Remap / Expression Errors:** Run `AetherFlow.auditCompIntegrity()` confirming `badTimeRemap.length === 0` and `expressionErrors.length === 0`.
-5. **Visual Eye-Check:** Inspect EVERY `0.25s` SBS tile across the full duration PLUS `0.10s` strips across complex emotional transitions. Confirm: no clipped radioactive faces, no grey-bleeding letterbox bars during white strobes, no missing Track Matte fills, and crisp text legibility on every lyric beat.
+2. **Audio Sync Lock (`+0.00 ms`):** FFT cross-correlation against master audio file MUST be `|lag| <= 5 ms` (`corr >= 0.999`). Run `scripts/audit_and_sbs.py` to lossless-video remux (`-c:v copy` + `-itsoffset` fallback) back to `+0.00 ms`.
+3. **Automated Visual Defect Gate (`audit_report.json`):** Zero accidental mid-edit blackout frames (`inner_luma < 4.0`), zero sustained highlight blowouts, zero unexpected frozen frame stalls.
+4. **Reference Audio Compensation for SBS:** Always measure `ref_video` vs `master_audio` lag first (full-song search, padding via `tpad` or trimming via `trim`) before side-by-side stacking.
+5. **Zero Stray Time-Remap / Expression / Footage / Particle-Guide Errors:** Run `AetherFlow.auditCompIntegrity()` confirming `ok === true` (`badTimeRemap`, `expressionErrors`, `missingFootage`, `strayParticleWorldGuides` all empty).
+6. **Visual Eye-Check:** Inspect EVERY `0.25s` SBS tile across the full duration PLUS `0.10s` strips across complex emotional/3D transitions. Confirm: no clipped radioactive faces, no grey-bleeding letterbox bars during white strobes, clean AI Roto edges, gradual 3D ring reveals, and crisp text legibility.

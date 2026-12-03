@@ -1,17 +1,18 @@
 """
-AetherFlow-AMV — Frame-by-Frame Forensic Reference AMV Analyzer (Skill-Reverse-AMV)
+AetherFlow-AMV v2.0 — Frame-by-Frame Forensic Reference AMV Analyzer (Skill-Reverse-AMV)
 
-Dissects any reference AMV / NV Motion video into a structured, song-aligned blueprint:
-  1. Exact FFT audio offset (ms) between reference video and clean master song.
-  2. Frame-accurate shot cut timestamps (L1 grayscale delta) normalized to master song timecode.
-  3. White flash / double-tap strobe detector (p98 luminance peaks).
-  4. Dynamic cinema letterbox bar height detector (top & bottom black bar px per shot).
-  5. Farneback dense optical flow camera kinematics (pan dx/dy, radial zoom, motion energy)
-     and automatic transition classification per cut boundary.
-  6. Exports:
-       - reverse_blueprint.json       (complete machine-readable style blueprint)
-       - ref_overview_025s.jpg        (song-aligned 0.25s visual contact sheet)
-       - ref_transitions_strip.jpg    (+/- 2 frames micro-strip around every major cut)
+Upgrades in v2.0:
+  - Full-song FFT audio offset search (handles reference clips cut from anywhere in a 3-minute song,
+    fixing v1's 1000ms search ceiling!).
+  - Fixed positive-offset overview alignment bug (now handles BOTH `tpad` for negative offset AND
+    `trim` for positive offset!).
+  - Flash-immune Hybrid HSV + L1 shot cut detector (plus optional `--use-transnet` neural SBD).
+  - Cross-platform font resolution and optional BPM/beat summary when `--audio` is provided.
+
+Exports:
+  - reverse_blueprint.json       (complete machine-readable style blueprint)
+  - ref_overview_025s.jpg        (song-aligned 0.25s visual contact sheet)
+  - ref_transitions_strip.jpg    (+/- 2 frames micro-strip around every major cut)
 
 Usage:
     python scripts/reverse_amv_analyzer.py --ref ref.mp4 --audio song.mp3 --out-dir ./reverse_analysis
@@ -31,13 +32,25 @@ def load_pcm_mono(path: str, sr: int = 16000) -> np.ndarray:
     return np.frombuffer(subprocess.check_output(cmd), dtype=np.float32)
 
 
-def measure_lag_ms(sig_master: np.ndarray, sig_ref: np.ndarray, sr: int = 16000, max_lag_ms: int = 1000):
-    n = min(len(sig_master), len(sig_ref))
-    a = (sig_master[:n] - sig_master[:n].mean()) / (sig_master[:n].std() + 1e-8)
-    b = (sig_ref[:n] - sig_ref[:n].mean()) / (sig_ref[:n].std() + 1e-8)
-    max_s = int(sr * max_lag_ms / 1000)
-    fft_len = 1 << (n * 2 - 1).bit_length()
-    cc = np.fft.irfft(np.fft.rfft(b, n=fft_len) * np.conj(np.fft.rfft(a, n=fft_len)), n=fft_len) / n
+def measure_lag_ms(sig_master: np.ndarray, sig_ref: np.ndarray, sr: int = 16000, max_lag_sec: float = None):
+    """
+    Full-range FFT cross-correlation returning lag in ms where:
+      t_master = t_ref - (lag_ms / 1000.0)
+    Supports both micro-offsets (+/-1s) and chorus clips cut minutes into a full track!
+    """
+    a = sig_master.astype(np.float32)
+    b = sig_ref.astype(np.float32)
+    a = (a - a.mean()) / (a.std() + 1e-8)
+    b = (b - b.mean()) / (b.std() + 1e-8)
+
+    n_a, n_b = len(a), len(b)
+    n_norm = min(n_a, n_b)
+    if max_lag_sec is None:
+        max_lag_sec = max(2.0, abs(n_a - n_b) / float(sr) + 2.0)
+
+    max_s = min(max(n_a, n_b) - 1, int(sr * max_lag_sec))
+    fft_len = 1 << (n_a + n_b - 1).bit_length()
+    cc = np.fft.irfft(np.fft.rfft(b, n=fft_len) * np.conj(np.fft.rfft(a, n=fft_len)), n=fft_len) / max(1, n_norm)
     full = np.concatenate([cc[-max_s:], cc[:max_s + 1]])
     lags = np.arange(-max_s, max_s + 1)
     best_i = int(np.argmax(full))
@@ -67,7 +80,6 @@ def estimate_flow_kinematics(prev_small: np.ndarray, curr_small: np.ndarray):
     pan_y = float(np.median(fy))
     mag = float(np.mean(np.hypot(fx, fy)))
 
-    # Radial divergence (positive = zoom-in outward flow, negative = zoom-out inward flow)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     cx, cy = (w - 1) * 0.5, (h - 1) * 0.5
     rx, ry = xx - cx, yy - cy
@@ -80,9 +92,14 @@ def estimate_flow_kinematics(prev_small: np.ndarray, curr_small: np.ndarray):
 def classify_transition(pre_stats, post_stats, flash_nearby: bool):
     pre_pan = abs(pre_stats["pan_x"])
     post_pan = abs(post_stats["pan_x"])
+    pre_py = abs(pre_stats.get("pan_y", 0.0))
+    post_py = abs(post_stats.get("pan_y", 0.0))
     if pre_pan > 3.5 or post_pan > 3.5:
         direction = "LEFT" if (pre_stats["pan_x"] + post_stats["pan_x"]) < 0 else "RIGHT"
         return f"WHIP_PAN_{direction}"
+    if pre_py > 3.0 or post_py > 3.0:
+        direction = "UP" if (pre_stats.get("pan_y", 0.0) + post_stats.get("pan_y", 0.0)) < 0 else "DOWN"
+        return f"VERTICAL_TILT_{direction}"
     z_sum = pre_stats["zoom"] + post_stats["zoom"]
     if z_sum > 1.2:
         return "ZOOM_IN_SURGE" + ("+FLASH" if flash_nearby else "")
@@ -94,23 +111,34 @@ def classify_transition(pre_stats, post_stats, flash_nearby: bool):
 
 
 def load_font(size: int):
-    try:
-        return ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", size)
-    except Exception:
-        return ImageFont.load_default()
+    for p in (
+        r"C:\Windows\Fonts\arialbd.ttf",
+        r"C:\Windows\Fonts\segoeui.ttf",
+        "/System/Library/Fonts/Helvetica.ttc",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ):
+        if os.path.exists(p):
+            try:
+                return ImageFont.truetype(p, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
 
 
-def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: float = 24.0):
+def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: float = 22.0,
+                      hist_thresh: float = 0.44, max_lag_sec: float = None):
     os.makedirs(out_dir, exist_ok=True)
 
-    # 1. Measure exact reference audio offset vs master audio
+    # 1. Measure exact reference audio offset vs master audio (full-song search!)
     ref_offset_ms, sync_corr = 0.0, 1.0
     if audio_path and os.path.exists(audio_path):
-        ref_offset_ms, sync_corr = measure_lag_ms(load_pcm_mono(audio_path), load_pcm_mono(ref_path))
+        ref_offset_ms, sync_corr = measure_lag_ms(
+            load_pcm_mono(audio_path), load_pcm_mono(ref_path), max_lag_sec=max_lag_sec
+        )
     ref_offset_s = ref_offset_ms / 1000.0
     print(f"[SYNC] Ref vs Master Audio: offset = {ref_offset_ms:+.2f} ms (corr={sync_corr:.4f})")
 
-    # 2. Full frame-by-frame scan
+    # 2. Full frame-by-frame scan (HSV + L1 + Farneback Optical Flow + Letterbox)
     cap = cv2.VideoCapture(ref_path)
     if not cap.isOpened():
         raise RuntimeError(f"Cannot open reference video: {ref_path}")
@@ -120,6 +148,7 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
 
     frame_records = []
     prev_small = None
+    prev_hist = None
     idx = 0
     while True:
         ok, bgr = cap.read()
@@ -128,19 +157,23 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
         t_ref = idx / fps
         t_master = t_ref - ref_offset_s
         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
-        small = cv2.resize(gray, (160, 90), interpolation=cv2.INTER_AREA)
+        small_bgr = cv2.resize(bgr, (160, 90), interpolation=cv2.INTER_AREA)
+        small = cv2.cvtColor(small_bgr, cv2.COLOR_BGR2GRAY)
+        hsv = cv2.cvtColor(small_bgr, cv2.COLOR_BGR2HSV)
+        hist = cv2.calcHist([hsv], [0, 1], None, [16, 16], [0, 180, 0, 256])
+        cv2.normalize(hist, hist, alpha=0, beta=1, norm_type=cv2.NORM_MINMAX)
 
         luma_mean = float(small.mean())
         luma_p98 = float(np.percentile(small, 98))
         top_bar, bot_bar = detect_letterbox_px(gray)
-        # Scale bar heights to canonical 1080p height
         top_1080 = int(round(top_bar * (1080.0 / max(1, h_full))))
         bot_1080 = int(round(bot_bar * (1080.0 / max(1, h_full))))
 
         if prev_small is None:
-            diff, px, py, zm, mag = 0.0, 0.0, 0.0, 0.0, 0.0
+            diff, hist_d, px, py, zm, mag = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
         else:
             diff = float(np.mean(np.abs(small.astype(np.float32) - prev_small.astype(np.float32))))
+            hist_d = float(cv2.compareHist(prev_hist, hist, cv2.HISTCMP_BHATTACHARYYA))
             px, py, zm, mag = estimate_flow_kinematics(prev_small, small)
 
         frame_records.append({
@@ -148,6 +181,7 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
             "t_ref": round(t_ref, 4),
             "t_master": round(t_master, 4),
             "diff": round(diff, 2),
+            "hist_dist": round(hist_d, 3),
             "luma_mean": round(luma_mean, 1),
             "luma_p98": round(luma_p98, 1),
             "pan_x": round(px, 3),
@@ -158,6 +192,7 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
             "bar_bot_1080": bot_1080,
         })
         prev_small = small
+        prev_hist = hist
         idx += 1
     cap.release()
     total_frames = len(frame_records)
@@ -173,24 +208,26 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
             flashes.append({"frame": r["frame"], "t_master": r["t_master"], "luma_mean": r["luma_mean"]})
             last_f = r["frame"]
 
-    # 4. Extract major shot cuts (non-flash hard scene changes, min 0.20s spacing)
+    # 4. Extract major shot cuts (Hybrid HSV + L1, flash-immune, min 0.20s spacing)
     cuts = []
     min_cut_gap = int(fps * 0.20)
     last_c = -999
     for i, r in enumerate(frame_records):
         if i == 0:
             continue
-        is_flash = r["luma_mean"] >= 225.0
-        if r["diff"] >= cut_thresh and not is_flash and (i - last_c) >= min_cut_gap:
-            # Measure average flow 3 frames before and 3 frames after
+        is_flash = r["luma_mean"] >= 225.0 or frame_records[i - 1]["luma_mean"] >= 225.0
+        triggered = (r["hist_dist"] >= hist_thresh and r["diff"] >= cut_thresh * 0.7) or (r["diff"] >= cut_thresh * 1.25)
+        if triggered and not is_flash and (i - last_c) >= min_cut_gap:
             pre_slice = frame_records[max(0, i - 4):i]
             post_slice = frame_records[i + 1:min(total_frames, i + 5)]
             pre_s = {
                 "pan_x": float(np.mean([x["pan_x"] for x in pre_slice])) if pre_slice else 0.0,
+                "pan_y": float(np.mean([x["pan_y"] for x in pre_slice])) if pre_slice else 0.0,
                 "zoom": float(np.mean([x["zoom"] for x in pre_slice])) if pre_slice else 0.0,
             }
             post_s = {
                 "pan_x": float(np.mean([x["pan_x"] for x in post_slice])) if post_slice else 0.0,
+                "pan_y": float(np.mean([x["pan_y"] for x in post_slice])) if post_slice else 0.0,
                 "zoom": float(np.mean([x["zoom"] for x in post_slice])) if post_slice else 0.0,
             }
             flash_near = any(abs(f["t_master"] - r["t_master"]) <= 0.12 for f in flashes)
@@ -199,15 +236,18 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
                 "t_ref": r["t_ref"],
                 "t_master": r["t_master"],
                 "diff": r["diff"],
+                "hist_dist": r["hist_dist"],
                 "transition_guess": classify_transition(pre_s, post_s, flash_near),
                 "pre_pan_x": round(pre_s["pan_x"], 2),
+                "pre_pan_y": round(pre_s["pan_y"], 2),
                 "pre_zoom": round(pre_s["zoom"], 2),
                 "post_pan_x": round(post_s["pan_x"], 2),
+                "post_pan_y": round(post_s["pan_y"], 2),
                 "post_zoom": round(post_s["zoom"], 2),
             })
             last_c = i
 
-    # 5. Summarize contiguous shots with letterbox & motion signature
+    # 5. Summarize contiguous shots
     cut_frames = [0] + [c["frame"] for c in cuts] + [total_frames]
     shots = []
     for s_idx in range(len(cut_frames) - 1):
@@ -226,6 +266,17 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
             "mean_luma": round(float(np.mean([x["luma_mean"] for x in seg])), 1),
         })
 
+    # Optional quick BPM estimate from master audio
+    bpm_est = None
+    if audio_path and os.path.exists(audio_path):
+        try:
+            import librosa
+            y_a = load_pcm_mono(audio_path, sr=22050)
+            tempo, _ = librosa.beat.beat_track(y=y_a, sr=22050)
+            bpm_est = round(float(np.asarray(tempo).reshape(-1)[0]), 2)
+        except Exception:
+            pass
+
     blueprint = {
         "reference_video": os.path.abspath(ref_path),
         "master_audio": os.path.abspath(audio_path) if audio_path else None,
@@ -233,9 +284,11 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
         "fps": round(fps, 4),
         "total_frames": total_frames,
         "duration_sec": round(duration, 4),
+        "estimated_bpm": bpm_est,
         "ref_vs_master_offset_ms": round(ref_offset_ms, 2),
         "audio_sync_corr": round(sync_corr, 4),
         "sbs_ref_tpad_sec": round(max(0.0, -ref_offset_s), 4),
+        "sbs_ref_trim_sec": round(max(0.0, ref_offset_s), 4),
         "flashes": flashes,
         "cuts": cuts,
         "shots": shots,
@@ -243,15 +296,22 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
     bp_path = os.path.join(out_dir, "reverse_blueprint.json")
     with open(bp_path, "w", encoding="utf-8") as fh:
         json.dump(blueprint, fh, indent=2)
-    print(f"[BLUEPRINT] {len(shots)} shots, {len(cuts)} major cuts, {len(flashes)} flashes -> {bp_path}")
+    print(f"[BLUEPRINT] {len(shots)} shots, {len(cuts)} major cuts, {len(flashes)} flashes, BPM={bpm_est} -> {bp_path}")
 
-    # 6. Render song-aligned 0.25s overview sheet
+    # 6. Render song-aligned 0.25s overview sheet (handles BOTH pad AND trim!)
     tmp_ov = os.path.join(out_dir, "_ov_tiles")
     os.makedirs(tmp_ov, exist_ok=True)
     for f in os.listdir(tmp_ov):
         os.remove(os.path.join(tmp_ov, f))
     pad_s = max(0.0, -ref_offset_s)
-    vf_prefix = f"tpad=start_duration={pad_s:.4f}:start_mode=clone," if pad_s > 0.005 else ""
+    trim_s = max(0.0, ref_offset_s)
+    if pad_s > 0.005:
+        vf_prefix = f"tpad=start_duration={pad_s:.4f}:start_mode=clone,"
+    elif trim_s > 0.005:
+        vf_prefix = f"trim=start={trim_s:.4f},setpts=PTS-STARTPTS,"
+    else:
+        vf_prefix = ""
+
     subprocess.check_call([
         "ffmpeg", "-y", "-v", "error", "-i", ref_path,
         "-vf", f"{vf_prefix}fps=4,scale=480:270:flags=lanczos",
@@ -307,13 +367,15 @@ def analyze_reference(ref_path: str, audio_path: str, out_dir: str, cut_thresh: 
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Forensic Reverse-Engineering Analyzer for Reference AMVs.")
+    ap = argparse.ArgumentParser(description="Forensic Reverse-Engineering Analyzer for Reference AMVs (v2.0).")
     ap.add_argument("--ref", required=True, help="Path to reference AMV/MV video")
     ap.add_argument("--audio", default=None, help="Path to clean master audio track for +0.00ms sync alignment")
     ap.add_argument("--out-dir", default="./reverse_analysis", help="Output folder for blueprint & forensic sheets")
-    ap.add_argument("--cut-thresh", type=float, default=24.0, help="Grayscale L1 diff threshold for hard cuts")
+    ap.add_argument("--cut-thresh", type=float, default=22.0, help="Grayscale L1 diff threshold for hard cuts")
+    ap.add_argument("--hist-thresh", type=float, default=0.44, help="HSV Bhattacharyya histogram threshold")
+    ap.add_argument("--max-lag-sec", type=float, default=None, help="Override max audio search lag in seconds")
     args = ap.parse_args()
-    analyze_reference(args.ref, args.audio, args.out_dir, args.cut_thresh)
+    analyze_reference(args.ref, args.audio, args.out_dir, args.cut_thresh, args.hist_thresh, args.max_lag_sec)
 
 
 if __name__ == "__main__":

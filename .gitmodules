@@ -16,9 +16,6 @@
 [submodule "tools/reanimate"]
 	path = tools/reanimate
 	url = https://github.com/VietHungDev07/reanimate.git
-[submodule "tools/WickedEngine"]
-	path = tools/WickedEngine
-	url = https://github.com/VietHungDev07/WickedEngine.git
 [submodule "tools/Practical-RIFE"]
 	path = tools/Practical-RIFE
 	url = https://github.com/hzwer/Practical-RIFE.git
@@ -58,3 +55,21 @@
 [submodule "tools/remotion-skills"]
 	path = tools/remotion-skills
 	url = https://github.com/remotion-dev/skills.git
+[submodule "tools/BiRefNet"]
+	path = tools/BiRefNet
+	url = https://github.com/ZhengPeng7/BiRefNet.git
+[submodule "tools/MatAnyone2"]
+	path = tools/MatAnyone2
+	url = https://github.com/pq-yang/MatAnyone2.git
+[submodule "tools/Video-Depth-Anything"]
+	path = tools/Video-Depth-Anything
+	url = https://github.com/DepthAnything/Video-Depth-Anything.git
+[submodule "tools/TransNetV2"]
+	path = tools/TransNetV2
+	url = https://github.com/soCzech/TransNetV2.git
+[submodule "tools/all-in-one"]
+	path = tools/all-in-one
+	url = https://github.com/mir-aidj/all-in-one.git
+[submodule "tools/Ultimate-AMV"]
+	path = tools/Ultimate-AMV
+	url = https://github.com/ElishaPervez/Ultimate-AMV.git
