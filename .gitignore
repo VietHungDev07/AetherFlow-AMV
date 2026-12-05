@@ -18,10 +18,12 @@
 !docs/assets/*.png
 !docs/assets/*.jpg
 
-# After Effects temp & render logs
+# After Effects temp, projects & archive bundles
 * Logs/
 Adobe After Effects Auto-Save/
+*.aep
 *.aep.bak
+*.zip
 
 # Python
 __pycache__/

@@ -1,7 +1,7 @@
 # ⚡ AetherFlow-AMV
 
 **AI-Powered Full-Stack AMV / NV Motion & Adobe After Effects 2026 VFX Studio**  
-*Native Adobe After Effects 2026 MCP · Extreme AE-Only VFX Arsenal · Dark-Proof BiRefNet AI Roto & CUDA Z-Depth · Peak-At-Cut 60fps Flow · 25 Open-Source Tools · 6 Battle-Tested AI Skills*
+*Native Adobe After Effects 2026 MCP · Extreme AE-Only VFX Arsenal · Silky v3 60fps Motion Engine · Dark-Proof BiRefNet AI Roto & CUDA Z-Depth · 25 Open-Source Tools · 8 Modular AI Skills (NV / AMV / Common) · Self-Learning `AGENTS.md`*
 
 ---
 
@@ -19,17 +19,24 @@ https://github.com/user-attachments/assets/68c66eb3-bc2c-41c3-880d-ddf546d6bd04
 
 https://github.com/user-attachments/assets/3d6be5db-82d2-4c68-8c4f-c07a2955447c
 
+### 3. Reverse-NV — HATE YOU (`0:00–0:48.95s` · Novel Video 60fps 16-bit)
+Tái dựng & nâng cấp **Novel Video (NV)** 60fps 16-bit từ đầu tới tiền điệp khúc (`S01–S20`) khóa trọn nét vẽ minh họa chì-mực mảnh `C00` + tách nền **CUDA `BiRefNet`** (3-Layer Glowing Hero Stack chống cháy tóc bạc): động cơ **Silky v3.1** (PCHIP nối quán tính 1 chiều xuyên cảnh, 4-Station 3D Editorial Typography Gallery, 8 khối đá chụp thật kèm Camera DOF thật, 3 nhịp Ben-Day Halftone zoom-out liên hoàn, chữ 2.5D đùn lát Z-depth tách nhịp polygon 2 bậc `"eyes"`/`"vacant"`, khẩu độ chữ tròn `2048×2048` + rèm Cinema alpha-wrap mở/khép chậm phủ sương khói & god-rays, dàn 5 Polaroid 3D DOF, cầu nối 35mm `FilmBurns.mp4` 1080p chạy xuyên `MAIN`, và khóa vocal trực tiếp `±10ms` bằng spectrogram + click-track trên `Music.mp3`).
+
+[![Reverse-NV HATE YOU — Watch on YouTube](https://img.youtube.com/vi/RrF7st5CCxc/maxresdefault.jpg)](https://www.youtube.com/watch?v=RrF7st5CCxc)
+
+▶️ **Xem Full-HD 60fps trên YouTube:** https://www.youtube.com/watch?v=RrF7st5CCxc
+
 ---
 
 ## 🎯 Tổng Quan
 
-**AetherFlow-AMV** là một studio mã nguồn mở trọn gói kết hợp **Adobe After Effects 2026 MCP**, **25 công cụ nguồn mở chuyên dụng (`tools/`)**, **6 Python CLI engine (`scripts/`)**, **thư viện ExtendScript ES3 gồm 27 hàm kỹ xảo (`ae-scripts/`)** và **bộ 6 AI Skills thực chiến (`skills/`)** — giúp **AI Agent (Antigravity, Claude Code, Cursor)** hoặc editor sản xuất hoàn chỉnh **AMV (Anime Music Video)** và **NV (Novel Video / Kinetic Illustration MV)** chuẩn **1080p/4K 60fps 16-bit** từ nhạc gốc + footage/tranh tĩnh đến file project `.aep` chỉnh sửa tự do.
+**AetherFlow-AMV** là một studio mã nguồn mở trọn gói kết hợp **Adobe After Effects 2026 MCP**, **25 công cụ nguồn mở chuyên dụng (`tools/`)**, **8 Python CLI engine (`scripts/`)**, **2 thư viện ExtendScript ES3 (`aetherflow_helpers.jsx` v2.0 + `aetherflow_silky_v3.jsx` v3.1)**, **sổ tay chống quên ngữ cảnh & tự học `AGENTS.md`** và **bộ 8 AI Skills dạng mô-đun tách bạch (`NV` / `AMV` / `Common`)** — giúp **AI Agent (Antigravity, Claude Code, Cursor)** hoặc editor sản xuất hoàn chỉnh **AMV (Anime Music Video)** và **NV (Novel Video / Kinetic Illustration MV)** chuẩn **1080p/4K 60fps 16-bit** từ nhạc gốc + footage/tranh tĩnh đến file project `.aep` chỉnh sửa tự do.
 
 ### Điểm nổi bật của kiến trúc
 - **Điều khiển trực tiếp Adobe After Effects 2026 thật:** Dựng timeline `16-bit`, `60 fps`, Speed Graph chuẩn động học, Track Matte, 3D Camera, Cinema 4D Extrusion và render `aerender.exe -mfr ON 100`.
 - **Pipeline AI Roto & CUDA Z-Depth chạy ngay (`scripts/ai_roto_depth.py`):** Tách nền nhân vật anime sắc nét kể cả trên cảnh tối/gothic bằng `BiRefNet` + Dark-Scene Pre-Lift (tự kiểm định alpha coverage), kết hợp `Depth-Anything-V2` CUDA khóa phân vị toàn shot & lọc mượt EMA cho DOF và 2.5D parallax.
-- **Thư viện ExtendScript ES3 27 hàm (`ae-scripts/aetherflow_helpers.jsx`):** Đóng gói sẵn từ **Peak-At-Cut Flow** (`build1DFlow`, `buildWhipPan`, `setCleanTimeRemap`) đến **Extreme AE VFX** (`addCylinderPass`, `buildDepth1080Precomp`, `addRotoEchoLayer`, `addPolarAudioSpectrum`, `addZeroGMercury`, `addParticleWorldClean`, `addSafeMangaImpact`, `addGlassRefraction`, `addWhipZoomTransition`, `addKatanaSlash`) và bộ kiểm định `auditCompIntegrity`.
-- **Tự động hóa tiền kỳ & hậu kỳ (`scripts/`):** Phân tích BPM/Sub-Bass Drop/Snare & xuất script đặt Marker AE, tách single-take chống flash + đo letterbox, reverse-engineering video mẫu từng frame, khóa sync âm thanh `+0.00 ms`, quét lỗi blackout/clip/freeze và dựng video đối chiếu Side-by-Side 60fps.
+- **2 Thư viện ExtendScript ES3 chuẩn sản xuất (`ae-scripts/`):** `aetherflow_helpers.jsx` v2.0 (27 hàm: Peak-At-Cut Flow, Dual `CC Cylinder`, CUDA DOF, `ADBE Echo`, `CC Mr. Mercury`, `auditCompIntegrity`) + `aetherflow_silky_v3.jsx` v3.1 (16 hàm: PCHIP không dead-stop, 2-Tier `DriftNull→RigNull→Cam3D`, `addRadiatingFloorRings`, `addStockOverlay`, `addGlowingRotoHero`, `addCurvedCinemaCurtain`, `addFullBleedChild`, `addMaskedColorWord`).
+- **Tự động hóa tiền kỳ, đồng bộ vocal & lưu trữ (`scripts/`):** Phân tích BPM/Drop/Snare, tách single-take chống flash, reverse-engineering video mẫu từng frame, đo vocal trực tiếp trên nhạc gốc bằng spectrogram `10ms` + click-track kiểm âm (`vocal_onset_auditor.py`), đóng gói project `.aep` bảo toàn 100% đường dẫn tuyệt đối + font (`pack_ae_project.py`), khóa sync `+0.00 ms` và dựng đối chiếu SBS 60fps.
 
 ---
 
@@ -50,27 +57,33 @@ flowchart TD
 
 ```text
 AetherFlow-AMV/
+├── AGENTS.md                              # 🧭 Sổ tay điều hành AI Agent chống quên context, Skill Router & giao thức tự học
 ├── README.md                              # Tài liệu tổng quan, Showcases, kiến trúc & Credits
 ├── requirements.txt                       # Python dependencies (core & optional CUDA backends)
 ├── .gitmodules                            # Khai báo 25 công cụ nguồn mở trong tools/
 ├── config/
 │   └── mcp_config.example.json            # Mẫu cấu hình MCP nối After Effects 2026 cho AI Agent
-├── skills/                                # 🧠 Bộ 6 AI Skills hướng dẫn AI Agent dựng AMV/NV thực chiến
-│   ├── ae-extreme-vfx-arsenal/SKILL.md    # Dual CC Cylinder + Roto, CUDA DOF, Hybrid C4D/Classic 3D, luật Hold-Time & bảng bẫy AE 2026
-│   ├── ai-roto-depth-pipeline/SKILL.md    # BiRefNet CUDA + Dark Pre-Lift, MatAnyone 2, Depth-Anything-V2, Video-Depth-Anything & Alpha QA
-│   ├── reverse-amv-style/SKILL.md         # Reverse-engineering video mẫu từng frame (nhịp cắt, optical flow, flash, letterbox, lyric)
-│   ├── amv-motion-director/SKILL.md       # Đạo diễn sáng tạo AMV/NV, nhịp cắt, typography biên tập & 6 cổng kiểm định QA
-│   ├── ae-peak-flow-pipeline/SKILL.md     # Kiến trúc AE 2026 16-bit, Peak-At-Cut Speed Graphs, Track Matte Portal & bẫy ExtendScript
-│   └── ae-mcp-windows-setup/SKILL.md      # Cài đặt & xử lý sự cố AE 2026 MCP trên Windows
+├── skills/                                # 🧠 Bộ 8 AI Skills mô-đun (tách bạch NV / AMV / Common — gọn nhẹ, không dồn 1 file)
+│   ├── nv-novel-video/SKILL.md            # [NV] Novel Video: generate nhân vật cuốn chiếu, collage, chuyển cảnh 1-canvas, vòng tròn tỏa ra + bóng đè chữ
+│   ├── amv-motion-director/SKILL.md       # [AMV] Anime Footage: chọn single-take không cut ẩn, khử lặp frame + RIFE, Hold-Time sakuga & 6 cổng QA
+│   ├── ae-silky-camera-engine/SKILL.md    # [Common] Động cơ mượt 60fps v3 (PCHIP, Separate Dimensions, 2-Tier Cam, luật đảo dấu xoay 3D & bẫy ES3)
+│   ├── ae-extreme-vfx-arsenal/SKILL.md    # [Common] Dual CC Cylinder + Roto, CUDA DOF, Hybrid C4D/Classic 3D & bảng thuộc tính chuẩn hóa 0..1
+│   ├── ai-roto-depth-pipeline/SKILL.md    # [Common] BiRefNet CUDA + Dark Pre-Lift, MatAnyone 2, Depth-Anything-V2, Video-Depth-Anything & Alpha QA
+│   ├── reverse-amv-style/SKILL.md         # [Common] Reverse-engineering video mẫu từng frame (nhịp cắt, optical flow, flash, letterbox, lyric)
+│   ├── ae-peak-flow-pipeline/SKILL.md     # [Common] Kiến trúc AE 2026 16-bit, Peak-At-Cut Speed Graphs, Track Matte Portal & 3-Tier HDR Glow
+│   └── ae-mcp-windows-setup/SKILL.md      # [Common] Cài đặt & xử lý sự cố AE 2026 MCP trên Windows
 ├── ae-scripts/
-│   └── aetherflow_helpers.jsx             # Thư viện ExtendScript ES3 gồm 27 hàm (Peak-At-Cut Flow + Extreme VFX + Integrity Audit)
-├── scripts/                               # ⚙️ 6 Python CLI chạy trực tiếp trên Windows/CUDA
+│   ├── aetherflow_helpers.jsx             # Thư viện ExtendScript ES3 v2.0 (27 hàm: Peak-At-Cut Flow + Extreme VFX + Integrity Audit)
+│   └── aetherflow_silky_v3.jsx            # Động cơ Silky 60fps v3.1 (16 hàm: PCHIP, 2-Tier Cam, Stock Overlays, 3-Layer Hero Glow, Cinema Curtains)
+├── scripts/                               # ⚙️ 8 Python CLI chạy trực tiếp trên Windows/CUDA
 │   ├── check_env.py                       # Kiểm tra nhanh Python, CUDA GPU, FFmpeg/NVENC, gói AI, AE 2026 Prefs & MCP
 │   ├── beat_blueprint.py                  # Phân tích BPM, Beats, Sub-Bass Drops, Snares, vùng năng lượng & xuất AE Markers JSX
+│   ├── vocal_onset_auditor.py             # Đo nhịp vocal trực tiếp trên nhạc gốc (spectrogram 10ms + click-track kiểm âm ±10ms)
 │   ├── ai_roto_depth.py                   # Xuất chuỗi PNG RGBA AI Roto (BiRefNet CUDA/rembg + Dark Pre-Lift) & CUDA Z-Depth 1080p
 │   ├── scan_shots.py                      # Quét cắt cảnh sạch chống flash (HSV+L1 / TransNetV2), đo letterbox bar & xuất JSON + sheet
 │   ├── reverse_amv_analyzer.py            # Phân tích pháp y video mẫu: full-song FFT sync, điểm cắt, optical flow, flash & strip ±2f
-│   └── audit_and_sbs.py                   # Kiểm định ffprobe, khóa +0.00ms, quét lỗi blackout/clip/freeze & dựng SBS 60fps
+│   ├── audit_and_sbs.py                   # Kiểm định ffprobe, khóa +0.00ms, quét lỗi blackout/clip/freeze & dựng SBS 60fps
+│   └── pack_ae_project.py                 # Đóng gói project .aep thành ZIP bảo toàn 100% đường dẫn tuyệt đối, đồng bộ font & kiểm định CRC
 └── tools/                                 # 🛠️ 25 công cụ nguồn mở (git submodules)
     ├── aftereffects-mcp-imt/              # [Stage 5] MCP điều khiển trực tiếp Adobe After Effects 2026
     ├── demucs/                            # [Stage 1] Tách 4 stem Vocal / Drums / Bass / Other
@@ -101,14 +114,21 @@ AetherFlow-AMV/
 
 ---
 
-## 🧠 Bộ 6 AI Skills Trong `skills/`
+## 🧠 Bộ 8 AI Skills Mô-Đun Trong `skills/` (Tách Bạch NV / AMV / Common)
 
-1. **[`skills/ae-extreme-vfx-arsenal/SKILL.md`](skills/ae-extreme-vfx-arsenal/SKILL.md)** — Kỹ xảo AE-exclusive: Dual-Pass `CC Cylinder` kẹp AI Roto (kèm `Linear Wipe` mở vòng từ từ), CUDA Z-Depth `Camera Lens Blur` & `Displacement Map` (luật Precomp `1920×1080`), `ADBE Echo` trên Roto, `CC Mr. Mercury` + mask tránh mặt, `CC Glass`, Live FFT `ADBE AudSpect`, Hybrid Classic 3D + Cinema 4D, Gaze-Match Vertical Tilt-Up, luật Hold-Time `1.0–1.14s` và bảng tra cứu thuộc tính chuẩn hóa `0..1` + bẫy ES3 AE 2026.
-2. **[`skills/ai-roto-depth-pipeline/SKILL.md`](skills/ai-roto-depth-pipeline/SKILL.md)** — Quy trình AI Roto (`BiRefNet CUDA` / `rembg` + Dark-Scene Pre-Lift + Alpha QA `roto_qa.json`), nâng cấp lên `MatAnyone 2` & `Video-Depth-Anything` cho shot dài 60fps, xử lý Dead Frame trước RIFE và đồng bộ Time Remap 1:1 vào After Effects.
-3. **[`skills/reverse-amv-style/SKILL.md`](skills/reverse-amv-style/SKILL.md)** — Quy trình 5 pha mổ xẻ video mẫu (`ref.mp4`) cùng `scripts/reverse_amv_analyzer.py`: chuẩn hóa lệch audio toàn bài, bóc 7 tầng DNA phong cách, soi strip chuyển cảnh `±2f` và đối chiếu bằng SBS song song.
-4. **[`skills/amv-motion-director/SKILL.md`](skills/amv-motion-director/SKILL.md)** — Đạo diễn sáng tạo AMV/NV, nhịp *"Mượt rồi giật đồng hướng"*, luật Hold-Time, typography biên tập cao cấp và 6 cổng QA bắt buộc.
-5. **[`skills/ae-peak-flow-pipeline/SKILL.md`](skills/ae-peak-flow-pipeline/SKILL.md)** — Kiến trúc AE 2026 16-bit, bảng `matchName` kiểm chứng, Shot-Locked Peak-At-Cut Speed Graphs + 3-frame overscan `240°` MB, Alpha Track Matte Zoom-Through Portal, 3-Tier HDR Deep Glow, OLED-Black Letterbox và các bẫy ExtendScript cần tránh.
-6. **[`skills/ae-mcp-windows-setup/SKILL.md`](skills/ae-mcp-windows-setup/SKILL.md)** — Hướng dẫn cài đặt & xử lý sự cố AE 2026 MCP trên Windows (`npm.cmd`, `Pref_SCRIPTING_FILE_NETWORK_SECURITY`, `aerender.exe -mfr ON 100`).
+### Riêng cho NV (Novel Video / Kinetic Illustration MV)
+1. **[`skills/nv-novel-video/SKILL.md`](skills/nv-novel-video/SKILL.md)** — Quy trình generate nhân vật cuốn chiếu khóa style (`C01` → poses → `BiRefNet`), bố cục editorial collage & kinetic typography, chuyển cảnh hợp nhất 1-Canvas (`Whip-Pan`, `Morphing Curtain Slide`, `Light-Wash Sweep`), hiệu ứng vòng tròn tỏa ra 2 tầng + bóng đổ `Multiply` đè chữ chống cắt Z-clipping và chống cháy tóc bạc / nền giấy trắng.
+
+### Riêng cho AMV (Anime Footage / Sakuga Edits)
+2. **[`skills/amv-motion-director/SKILL.md`](skills/amv-motion-director/SKILL.md)** — Đạo diễn cắt dựng footage anime: chọn single-take không dính cut ẩn, khử dead-frame trước RIFE 60fps, luật Hold-Time `1.0–1.14s` cho sakuga/3D setpiece, emotional bokeh crossfade & 6 cổng kiểm định QA.
+
+### Dùng Chung Cho Cả NV & AMV (Common Skills)
+3. **[`skills/ae-silky-camera-engine/SKILL.md`](skills/ae-silky-camera-engine/SKILL.md)** — Động cơ chuyển động mượt 60fps v3 (`ae-scripts/aetherflow_silky_v3.jsx`): PCHIP liên tục khử dead-stop `speed = 0`, `Separate Dimensions`, Camera 2 tầng `DriftNull→RigNull→Cam3D`, luật đảo dấu xoay Camera 3D & cùng chiều zoom qua cổng portal, cấm rung `sin(74*t)` & bẫy Scale/Text AE 2026.
+4. **[`skills/ae-extreme-vfx-arsenal/SKILL.md`](skills/ae-extreme-vfx-arsenal/SKILL.md)** — Kỹ xảo AE-exclusive: Dual-Pass `CC Cylinder` kẹp AI Roto, CUDA Z-Depth `Camera Lens Blur` & `Displacement Map`, `ADBE Echo`, `CC Mr. Mercury`, `CC Glass`, Live FFT `ADBE AudSpect`, Hybrid Classic 3D + Cinema 4D & bảng thuộc tính chuẩn hóa `0..1`.
+5. **[`skills/ai-roto-depth-pipeline/SKILL.md`](skills/ai-roto-depth-pipeline/SKILL.md)** — Quy trình AI Roto (`BiRefNet CUDA` / `rembg` + Dark-Scene Pre-Lift + Alpha QA `roto_qa.json`), `MatAnyone 2` & `Video-Depth-Anything` cho shot dài 60fps.
+6. **[`skills/reverse-amv-style/SKILL.md`](skills/reverse-amv-style/SKILL.md)** — Quy trình 5 pha mổ xẻ video mẫu (`ref.mp4`) cùng `scripts/reverse_amv_analyzer.py`: chuẩn hóa lệch audio toàn bài, bóc 7 tầng DNA phong cách, soi strip chuyển cảnh `±2f` và đối chiếu SBS.
+7. **[`skills/ae-peak-flow-pipeline/SKILL.md`](skills/ae-peak-flow-pipeline/SKILL.md)** — Kiến trúc AE 2026 16-bit, bảng `matchName` kiểm chứng, Shot-Locked Peak-At-Cut Speed Graphs + 3-frame overscan `240°` MB, Track Matte Portal, 3-Tier HDR Glow & OLED-Black Letterbox.
+8. **[`skills/ae-mcp-windows-setup/SKILL.md`](skills/ae-mcp-windows-setup/SKILL.md)** — Hướng dẫn cài đặt & xử lý sự cố AE 2026 MCP trên Windows (`npm.cmd`, `Pref_SCRIPTING_FILE_NETWORK_SECURITY`, `aerender.exe -mfr ON 100`).
 
 ---
 
@@ -149,6 +169,12 @@ python scripts/ai_roto_depth.py depth --input raw_clip.mp4 --start 48.05 --end 4
 
 # Kiểm định master sau render AE: khóa audio +0.00ms, quét lỗi hình ảnh & dựng SBS 60fps
 python scripts/audit_and_sbs.py --master render.mp4 --audio song.mp3 --ref style_ref.mp4 --out-dir .\audit
+
+# Đo nhịp vocal trực tiếp trên nhạc gốc (spectrogram 10ms + click-track kiểm âm ±10ms)
+python scripts/vocal_onset_auditor.py --audio song.mp3 --start 37.5 --end 49.5 --cues cues.json --out-dir .\vocal_audit
+
+# Đóng gói project .aep + toàn bộ asset & font thành ZIP bảo toàn đường dẫn tuyệt đối (kèm kiểm định CRC)
+python scripts/pack_ae_project.py --aep path\to\Project.aep --out path\to\Project_FullArchive.zip --sync-windows-fonts
 ```
 
 ---

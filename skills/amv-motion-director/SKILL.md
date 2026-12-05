@@ -1,11 +1,11 @@
 ---
 name: amv-motion-director
-description: Master creative & technical direction skill for producing high-craft 60fps AMV / NV (Novel Video) Motion VFX & Lyric Edits. Covers stem/beat analysis, zero-internal-cut shot curation, luxury editorial typography, continuous same-direction motion ("smooth then snap"), color contrast discipline, +0.00ms audio lock, and dense visual SBS QA gates.
+description: Dedicated Anime Music Video (AMV) creative & technical direction skill for high-craft 60fps anime footage edits. Covers zero-internal-cut single-take curation, dead-frame removal + RIFE 60fps, sakuga Hold-Time laws, emotional bokeh crossfades, luxury editorial typography, and 6-gate QA. For Novel Video (NV) illustration edits, use skills/nv-novel-video/SKILL.md instead; for shared AE silky camera physics, pair with skills/ae-silky-camera-engine/SKILL.md.
 ---
 
-# AMV / NV Motion VFX & Lyric Director Skill
+# AMV (Anime Footage Edit) Motion VFX & Direction Skill
 
-Use this skill whenever directing or building an **AMV (Anime Music Video)** or **NV (Novel Video / Kinetic Illustration MV)** end-to-end — whether driven in Adobe After Effects via MCP or paired with 2.5D parallax (`DepthFlow`), portrait animation (`talking-head-anime-3-demo`), optical flow (`Practical-RIFE`), and kinetic lyric engines (`JIZURA`, `vocaloid-style-mv-pipeline`).
+Focused strictly on **AMV (Anime Music Video — video/sakuga footage edits)**. For **NV (Novel Video / Kinetic Illustration MV)** projects, load [`skills/nv-novel-video/SKILL.md`](../nv-novel-video/SKILL.md) instead. Always pair with shared AE engine skills: [`skills/ae-silky-camera-engine/SKILL.md`](../ae-silky-camera-engine/SKILL.md) and [`skills/ae-extreme-vfx-arsenal/SKILL.md`](../ae-extreme-vfx-arsenal/SKILL.md).
 
 ---
 
